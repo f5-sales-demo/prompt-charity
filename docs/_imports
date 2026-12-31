@@ -1,4 +1,5 @@
 prompts/gcp-customer-edge.txt -> prompts/gcp-customer-edge.txt
+prompts/xc-api-specs.txt -> prompts/xc-api-specs.txt
 terraform/gcp-customer-edge/versions.tf -> gcp-customer-edge/versions.tf
 terraform/gcp-customer-edge/providers.tf -> gcp-customer-edge/providers.tf
 terraform/gcp-customer-edge/variables.tf -> gcp-customer-edge/variables.tf
