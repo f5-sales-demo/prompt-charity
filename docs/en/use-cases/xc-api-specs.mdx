@@ -9,7 +9,7 @@ import prompt from '../../_data/prompts/xc-api-specs.txt?raw';
 
 ## Before you begin
 
-Use this prompt when you or a customer need to know where the F5 Distributed Cloud (XC) API specifications are, or want an agent to work from them. It adds verified context to your own question or task; it does not prescribe one.
+Use this prompt when you need to know where the F5 Distributed Cloud (XC) API specifications are, or want an agent to work from them. It adds verified context to your own question or task; it does not prescribe one.
 
 The specs are public Swagger 2.0 files on docs.f5.com, one per API reference page. The previous download bundle on docs.cloud.f5.com now returns 404, the `/specs/xc/` directory has no listing, and most filenames carry an index that cannot be predicted. An agent that guesses URLs or relies on remembered locations gets them wrong. The prompt gives your agent the discovery chain that works:
 
@@ -27,26 +27,6 @@ Copy the whole prompt and replace the bracketed inputs. Use your harness's nativ
 <a href={`data:text/plain;charset=utf-8;base64,${Buffer.from(prompt, 'utf8').toString('base64')}`} download="xc-api-specs.txt">Download the plain-text prompt</a>
 
 <div id="xc-api-specs-canonical-code">
-  <Code code={prompt} lang="text" title="Complete customer prompt" />
+  <Code code={prompt} lang="text" title="Complete prompt" />
 </div>
 <CanonicalCopyData source={prompt} target="xc-api-specs-canonical-code" />
-
-## Check the answer
-
-A good answer:
-
-- Names each spec by its page slug and the exact `specUrl` read from that page, such as the HTTP load balancer spec at the slug `configure-http-load-balancer`.
-- Reports operation names, paths and counts from specs retrieved during the session, not from memory.
-- Includes a manifest with per-file SHA-256, ETag and Last-Modified values when every spec was retrieved, and confirms that each page yielded one spec, no file was shared and every file is Swagger 2.0.
-- Says which facts it confirmed live and reports any that changed.
-
-Facts were verified on 2026-12-31. If the agent reports that a fact no longer holds, such as a different page count or a missing `specUrl`, treat the published location as changed and check the API reference at [docs.f5.com](https://docs.f5.com/api/distributed-cloud/). See [How to use](/prompt-charity/en/#how-to-use) for the common prompt workflow.
-
-## Qualification
-
-The 752-word candidate (`8d0e2e50cd84…`) passed native qualification in [Claude
-Code on macOS](/prompt-charity/receipts/xc-api-specs/8d0e2e50cd84/claude-code-macos.json) with Claude Opus 5.5 and [Codex CLI on
-Ubuntu](/prompt-charity/receipts/xc-api-specs/8d0e2e50cd84/codex-cli-ubuntu.json) with GPT-6.2 Sol. Each run started in an empty directory with
-only the prompt, read the spec URL from its page, named the HTTP load balancer create operation, asked for approval
-before retrieving every spec, and produced a manifest whose 293 entries were independently re-hashed. Both runs
-returned identical spec URLs and SHA-256 values. Raw evidence remains private.
